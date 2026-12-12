@@ -92,7 +92,7 @@ html {
 }
 
 section[id] {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 128px;
 }
 
 /* Scroll-triggered section reveals */

@@ -74,7 +74,7 @@ export const Header: React.FC<HeaderProps> = ({
               width={600}
               height={400}
               decoding="async"
-              className="h-12 sm:h-16 md:h-20 w-auto object-contain shrink-0 transition-transform group-hover:scale-105"
+              className="h-14 sm:h-20 md:h-24 w-auto object-contain shrink-0 transition-transform group-hover:scale-105"
             />
           </a>
 
@@ -155,7 +155,7 @@ export const Header: React.FC<HeaderProps> = ({
       {mobileMenuOpen && (
         <div
           onClick={() => setMobileMenuOpen(false)}
-          className="cursor-pointer lg:hidden fixed inset-0 top-[60px] sm:top-[65px] z-50 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
+          className="cursor-pointer lg:hidden fixed inset-0 top-20 sm:top-[104px] z-50 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
         >
           <div
             onClick={(e) => e.stopPropagation()}

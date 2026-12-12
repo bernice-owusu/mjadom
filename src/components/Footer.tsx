@@ -62,7 +62,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCOA, onOpenInquiry }) => {
                   height={400}
                   loading="lazy"
                   decoding="async"
-                  className="h-16 w-auto object-contain shrink-0"
+                  className="h-20 w-auto object-contain shrink-0"
                 />
               </span>
             </div>
