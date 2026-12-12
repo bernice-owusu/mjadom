@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Calculator,
   Plane,
@@ -6,6 +6,7 @@ import {
   ShieldCheck,
   CheckCircle2,
   ArrowRight,
+  Printer,
 } from "lucide-react";
 
 interface OffTakeCalculatorProps {
@@ -15,14 +16,6 @@ interface OffTakeCalculatorProps {
 export const OffTakeCalculator: React.FC<OffTakeCalculatorProps> = ({
   onOpenInquiry,
 }) => {
-  const [volumeKg, setVolumeKg] = useState<number>(250);
-  const [formulation, setFormulation] = useState<
-    "high-thc" | "balanced" | "high-cbd" | "extract"
-  >("high-thc");
-  const [destination, setDestination] = useState<string>(
-    "Frankfurt, Germany (FRA)",
-  );
-
   const destinations: Record<
     string,
     { airport: string; transitTime: string; customsLane: string }
@@ -52,6 +45,56 @@ export const OffTakeCalculator: React.FC<OffTakeCalculatorProps> = ({
       transitTime: "21h scheduled",
       customsLane: "TGA SAS Pathway",
     },
+  };
+
+  const initialParams =
+    typeof window !== "undefined"
+      ? new URLSearchParams(window.location.search)
+      : new URLSearchParams();
+  const paramVolume = Number(initialParams.get("volume"));
+  const paramFormulation = initialParams.get("formulation");
+  const paramDestination = initialParams.get("destination");
+
+  const [volumeKg, setVolumeKg] = useState<number>(
+    Number.isFinite(paramVolume) && paramVolume >= 25 && paramVolume <= 2000
+      ? paramVolume
+      : 250,
+  );
+  const [formulation, setFormulation] = useState<
+    "high-thc" | "balanced" | "high-cbd" | "extract"
+  >(
+    paramFormulation === "balanced" ||
+      paramFormulation === "high-cbd" ||
+      paramFormulation === "extract"
+      ? paramFormulation
+      : "high-thc",
+  );
+  const [destination, setDestination] = useState<string>(
+    paramDestination && destinations[paramDestination]
+      ? paramDestination
+      : "Frankfurt, Germany (FRA)",
+  );
+
+  useEffect(() => {
+    const params = new URLSearchParams();
+    params.set("volume", String(volumeKg));
+    params.set("formulation", formulation);
+    params.set("destination", destination);
+    window.history.replaceState(
+      null,
+      "",
+      `${window.location.pathname}?${params.toString()}${window.location.hash}`,
+    );
+  }, [volumeKg, formulation, destination]);
+
+  const handlePrintTermSheet = () => {
+    document.body.classList.add("printing-calc");
+    const cleanup = () => {
+      document.body.classList.remove("printing-calc");
+      window.removeEventListener("afterprint", cleanup);
+    };
+    window.addEventListener("afterprint", cleanup);
+    window.print();
   };
 
   const currentDest =
@@ -326,7 +369,7 @@ export const OffTakeCalculator: React.FC<OffTakeCalculatorProps> = ({
             </div>
 
             {/* Action CTA */}
-            <div className="pt-6 mt-6 border-t border-white/15">
+            <div className="no-print pt-6 mt-6 border-t border-white/15 space-y-2">
               <button
                 onClick={() => {
                   const inquiryStr = `Off-Take Inquiry: ${volumeKg} kg/year of ${getFormulationName()} to ${destination}`;
@@ -336,6 +379,14 @@ export const OffTakeCalculator: React.FC<OffTakeCalculatorProps> = ({
               >
                 <span>Request Custom Off-Take Term Sheet</span>
                 <ArrowRight className="w-4 h-4" />
+              </button>
+
+              <button
+                onClick={handlePrintTermSheet}
+                className="cursor-pointer w-full py-2.5 px-6 rounded-2xl font-semibold text-xs bg-white/10 text-white border border-white/25 hover:bg-white/20 flex items-center justify-center gap-2 transition-colors"
+              >
+                <Printer className="w-3.5 h-3.5" />
+                <span>Export / Print Term Sheet</span>
               </button>
             </div>
           </div>

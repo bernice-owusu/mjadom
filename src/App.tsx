@@ -11,10 +11,17 @@ import { FacilityPipeline } from "./components/FacilityPipeline";
 import { RegulatoryTimeline } from "./components/RegulatoryTimeline";
 import { LicensingCategories } from "./components/LicensingCategories";
 import { MedicalProductsSection } from "./components/MedicalProductsSection";
+import { ClinicalFocus } from "./components/ClinicalFocus";
 import { WhyMjadom } from "./components/WhyMjadom";
 import { OffTakeCalculator } from "./components/OffTakeCalculator";
 import { CoreServicesSection } from "./components/CoreServicesSection";
+import { Leadership } from "./components/Leadership";
+import { FAQ } from "./components/FAQ";
 import { Footer } from "./components/Footer";
+import { useDialog } from "./hooks/useDialog";
+import { useRevealSections } from "./hooks/useRevealSections";
+import { ScrollProgress } from "./components/ScrollProgress";
+import { BackToTop } from "./components/BackToTop";
 
 import { COAModal } from "./components/COAModal";
 import { InquiryModal } from "./components/InquiryModal";
@@ -24,12 +31,18 @@ import { CoreService, CORE_SERVICES } from "./data/mjadomData";
 import { CheckCircle2, X, ArrowRight, ShieldCheck } from "lucide-react";
 
 export default function App() {
+  useRevealSections();
+
   const [isCOAOpen, setIsCOAOpen] = useState(false);
   const [isInquiryOpen, setIsInquiryOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [inquiryPreset, setInquiryPreset] = useState<string>("");
   const [selectedServiceModal, setSelectedServiceModal] =
     useState<CoreService | null>(null);
+
+  const serviceDialogRef = useDialog(!!selectedServiceModal, () =>
+    setSelectedServiceModal(null),
+  );
 
   const handleOpenInquiryWithPreset = (preset?: string) => {
     setInquiryPreset(preset || "");
@@ -58,6 +71,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-(--body) text-(--text-main) selection:bg-primary selection:text-white">
+      <ScrollProgress />
+
       {/* 1. Official Ghana Accreditation Top Bar */}
       <TopBar />
 
@@ -89,7 +104,10 @@ export default function App() {
           }
         />
 
-        {/* 6. Interactive Institutional Off-Take & Logistics Calculator */}
+        {/* 6. Clinical Focus - Therapeutic Areas & Accreditation */}
+        <ClinicalFocus />
+
+        {/* 7. Interactive Institutional Off-Take & Logistics Calculator */}
         <OffTakeCalculator
           onOpenInquiry={(preset) => handleOpenInquiryWithPreset(preset)}
         />
@@ -122,9 +140,15 @@ export default function App() {
         <CoreServicesSection
           onSelectService={(srv) => setSelectedServiceModal(srv)}
         />
+
+        {/* 11. Executive Leadership & Registered Head Office */}
+        <Leadership />
+
+        {/* 12. Institutional FAQ */}
+        <FAQ />
       </main>
 
-      {/* 11. Comprehensive Footer with Ghana Statutory Disclaimers & Accra Office */}
+      {/* 12. Comprehensive Footer with Ghana Statutory Disclaimers & Accra Office */}
       <Footer
         onOpenCOA={() => setIsCOAOpen(true)}
         onOpenInquiry={() => handleOpenInquiryWithPreset()}
@@ -157,7 +181,14 @@ export default function App() {
       {/* Service Detail Modal */}
       {selectedServiceModal && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative border border-black/10 max-h-[92vh] overflow-y-auto">
+          <div
+            ref={serviceDialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="service-modal-title"
+            tabIndex={-1}
+            className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative border border-black/10 max-h-[92vh] overflow-y-auto focus:outline-hidden"
+          >
             <button
               onClick={() => setSelectedServiceModal(null)}
               aria-label="Close modal"
@@ -171,7 +202,7 @@ export default function App() {
                 {selectedServiceModal.tag}
               </span>
 
-              <h3 className="text-xl sm:text-2xl font-bold text-[var(--text-main)]">
+              <h3 id="service-modal-title" className="text-xl sm:text-2xl font-bold text-[var(--text-main)]">
                 {selectedServiceModal.title}
               </h3>
 
@@ -196,7 +227,7 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-center gap-2">
+              <div className="p-3.5 rounded-xl bg-cream border border-[var(--primary)]/20 text-xs text-[var(--text-main)] flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-primary shrink-0" />
                 <span>
                   Supervised under Narcotics Control Commission Act, 2020 (Act
@@ -227,6 +258,8 @@ export default function App() {
           </div>
         </div>
       )}
+
+      <BackToTop />
     </div>
   );
 }

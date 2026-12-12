@@ -8,6 +8,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Products', href: '#products' },
   { label: 'Clinical Focus', href: '#therapeutic-areas' },
   { label: 'Services', href: '#services' },
+  { label: 'Leadership', href: '#leadership' },
   { label: 'Off-Take Calc', href: '#calculator' },
 ];
 
@@ -243,7 +244,7 @@ export const MEDICAL_PRODUCTS: MedicalProduct[] = [
     description:
       'Specifically cultivated for severe neuropathic pain management and oncological palliative relief. Grown in sterile greenhouse conditions, hand-trimmed, cold-cured, with dense trichome density and documented chemical reproducibility.',
     indications: ['Chronic Intractable Pain', 'Palliative Oncology Relief', 'Severe Spasticity', 'Appetite Stimulation'],
-    image: '/images/mjadom_medical_flower_1792075722123.jpg',
+    image: '/images/mjadom_medical_flower_1792075722123.webp',
   },
   {
     id: 'prod-2',
@@ -255,7 +256,7 @@ export const MEDICAL_PRODUCTS: MedicalProduct[] = [
     description:
       'A synergistic 1:1 cannabinoid balance engineered for neurological support and daytime symptom control without excessive psychotropic intensity. Optimized for vaporization or medical compounding.',
     indications: ['Multiple Sclerosis Spasticity', 'Fibromyalgia Syndrome', 'Anxiety & PTSD Modulation', 'Inflammatory Bowel'],
-    image: '/images/mjadom_hero_cultivation_1792075722248.jpg',
+    image: '/images/mjadom_hero_cultivation_1792075722248.webp',
   },
   {
     id: 'prod-3',
@@ -267,7 +268,7 @@ export const MEDICAL_PRODUCTS: MedicalProduct[] = [
     description:
       'Zero psychotropic high-CBD medical flower compliant with low-THC international export thresholds. Ideal for pediatric neuro-therapeutics, anti-inflammatory compounding, and full-spectrum extract distillation.',
     indications: ['Refractory Epilepsy', 'Lennox-Gastaut Syndrome', 'Rheumatoid Arthritis', 'Neuro-Inflammation'],
-    image: '/images/mjadom_medical_flower_1792075722123.jpg',
+    image: '/images/mjadom_medical_flower_1792075722123.webp',
   },
   {
     id: 'prod-4',
@@ -279,7 +280,7 @@ export const MEDICAL_PRODUCTS: MedicalProduct[] = [
     description:
       'Supercritical CO2 extracted botanical active pharmaceutical ingredient (API). Decarboxylated, winterized, and formulated in organic carrier MCT oil for standardized sublingual medical drop administration.',
     indications: ['Oral Drops Prescription', 'Clinical Compounding Formulations', 'Capsule Manufacturing', 'Targeted Dosing'],
-    image: '/images/mjadom_extraction_lab_1792075722295.jpg',
+    image: '/images/mjadom_extraction_lab_1792075722295.webp',
   },
 ];
 

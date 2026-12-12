@@ -6,6 +6,7 @@ import {
   Award,
   Sparkles,
   Sun,
+  ChevronDown,
 } from "lucide-react";
 
 interface HeroSectionProps {
@@ -29,13 +30,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* Background Photography with High-Tech Greenhouse */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/images/mjadom_hero_cultivation_1792075722248.jpg"
+          src="/images/mjadom_hero_cultivation_1792075722248.webp"
           alt="Mjadom Limited pharmaceutical medical cannabis cultivation greenhouse in Ghana"
-          className="w-full h-full object-cover scale-105"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          className="animate-kenburns w-full h-full object-cover scale-105"
         />
         {/* Gradients & Scrim */}
         <div className="absolute inset-0 bg-linear-to-r from-(--dark-teal)/85 via-(--dark-teal)/55 to-(--dark-teal)/25" />
         <div className="absolute inset-0 bg-linear-to-t from-(--dark-teal)/90 via-transparent to-(--dark-teal)/15" />
+        {/* Ambient glows */}
+        <div className="animate-floaty pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[var(--primary-light)]/25 blur-3xl" />
+        <div className="animate-floaty-slow pointer-events-none absolute -bottom-24 -right-16 h-96 w-96 rounded-full bg-[var(--accent-gold)]/15 blur-3xl" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20 w-full">
@@ -45,7 +52,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="bg-white/10 backdrop-blur-md p-5 sm:p-7 lg:p-8 rounded-3xl border border-white/20 shadow-2xl space-y-4 sm:space-y-6">
               {/* Display Headline */}
               <h1 className="text-2xl sm:text-4xl xl:text-4xl font-bold tracking-tight text-white leading-[1.14] text-balance">
-                Pharmaceutical-Grade Cannabis Cultivated in Ghana for Global
+                Pharmaceutical-Grade Cannabis Cultivated in{' '}
+                <span className="text-gradient-gold">Ghana</span> for Global
                 Healthcare
               </h1>
 
@@ -109,7 +117,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     Mjadom Operational Parameters
                   </span>
                 </div>
-                <span className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-sm bg-primary text-white font-extrabold uppercase font-mono">
+                <span className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-sm bg-primary text-white font-extrabold uppercase font-mono flex items-center gap-1.5">
+                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-gold)] animate-pulse" />
                   Active 2026
                 </span>
               </div>
@@ -184,7 +193,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-white/70">Pesticide Screening:</span>
-                    <span className="font-semibold text-emerald-400">
+                    <span className="font-semibold text-[var(--primary-lighter)]">
                       68 Compounds Cleared
                     </span>
                   </div>
@@ -239,6 +248,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
         </div>
       </div>
+
+      <a
+        href="#facility"
+        aria-label="Scroll to facility overview"
+        className="absolute bottom-3 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-1 text-white/60 transition-colors hover:text-white lg:flex"
+      >
+        <span className="text-[10px] uppercase tracking-[0.25em]">Explore</span>
+        <ChevronDown className="h-4 w-4 animate-scroll-hint" />
+      </a>
     </section>
   );
 };

@@ -54,11 +54,17 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCOA, onOpenInquiry }) => {
           <div className="lg:col-span-5 space-y-5">
             {/* Logo */}
             <div className="flex items-center gap-3">
-              <img
-                src="/logo.png"
-                alt="Mjadom Limited"
-                className="h-20 w-auto object-contain shrink-0 invert brightness-0"
-              />
+              <span className="inline-flex items-center justify-center bg-white rounded-2xl px-4 py-3 shadow-sm">
+                <img
+                  src="/logo.webp"
+                  alt="Mjadom Limited"
+                  width={600}
+                  height={400}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-16 w-auto object-contain shrink-0"
+                />
+              </span>
             </div>
 
             <p className="text-xs sm:text-sm text-white leading-relaxed">
@@ -70,20 +76,39 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCOA, onOpenInquiry }) => {
             </p>
 
             <div className="space-y-2 text-xs text-white pt-1">
-              <div className="flex items-center gap-2.5">
-                <MapPin className="w-4 h-4 text-white shrink-0" />
+              <div className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-white shrink-0 mt-0.5" />
                 <span>
-                  Head Office: 14 Senchi Street, Airport Residential Area,
-                  Accra, Ghana
+                  Head Office: 4 Asafoatse Gyahene CL, GA-032-7246, Accra,
+                  Ghana
                 </span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-white shrink-0" />
                 <span>+233 (0) 30 298 4421 / +233 (0) 24 518 9033</span>
               </div>
-              <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-white shrink-0" />
-                <span>regulatory@mjadom.com · offtake@mjadom.com</span>
+              <div className="flex items-start gap-2.5">
+                <Mail className="w-4 h-4 text-white shrink-0 mt-0.5" />
+                <div className="flex flex-col gap-1">
+                  <a
+                    href="mailto:jamal.mustapha@mjadomlimited.com"
+                    className="cursor-pointer hover:text-[var(--accent-gold)] transition-colors"
+                  >
+                    jamal.mustapha@mjadomlimited.com
+                  </a>
+                  <a
+                    href="mailto:thomas.baafi@mjadomlimited.com"
+                    className="cursor-pointer hover:text-[var(--accent-gold)] transition-colors"
+                  >
+                    thomas.baafi@mjadomlimited.com
+                  </a>
+                  <a
+                    href="mailto:afua.sarpong@mjadomlimited.com"
+                    className="cursor-pointer hover:text-[var(--accent-gold)] transition-colors"
+                  >
+                    afua.sarpong@mjadomlimited.com
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -97,7 +122,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCOA, onOpenInquiry }) => {
               <li>
                 <a
                   href="#regulatory"
-                  className="cursor-pointer hover:text-primary transition-colors flex items-center gap-1.5"
+                  className="cursor-pointer hover:text-[var(--accent-gold)] transition-colors flex items-center gap-1.5"
                 >
                   <span className="text-white">›</span>
                   <span>Narcotics Control Act, 2020 (Act 1019)</span>
@@ -106,7 +131,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCOA, onOpenInquiry }) => {
               <li>
                 <a
                   href="#regulatory"
-                  className="cursor-pointer hover:text-primary transition-colors flex items-center gap-1.5"
+                  className="cursor-pointer hover:text-[var(--accent-gold)] transition-colors flex items-center gap-1.5"
                 >
                   <span className="text-white">›</span>
                   <span>Amendment Act, 2023 (Act 1100)</span>
@@ -115,7 +140,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCOA, onOpenInquiry }) => {
               <li>
                 <a
                   href="#regulatory"
-                  className="cursor-pointer hover:text-primary transition-colors flex items-center gap-1.5"
+                  className="cursor-pointer hover:text-[var(--accent-gold)] transition-colors flex items-center gap-1.5"
                 >
                   <span className="text-white">›</span>
                   <span>NACOC Regulations (L.I. 2475)</span>
@@ -124,7 +149,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCOA, onOpenInquiry }) => {
               <li>
                 <a
                   href="#regulatory"
-                  className="cursor-pointer hover:text-primary transition-colors flex items-center gap-1.5"
+                  className="cursor-pointer hover:text-[var(--accent-gold)] transition-colors flex items-center gap-1.5"
                 >
                   <span className="text-white">›</span>
                   <span>Fees &amp; Charges Regulations (L.I. 2512)</span>
@@ -133,7 +158,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCOA, onOpenInquiry }) => {
               <li>
                 <a
                   href="#licensing-categories"
-                  className="cursor-pointer hover:text-primary transition-colors flex items-center gap-1.5"
+                  className="cursor-pointer hover:text-[var(--accent-gold)] transition-colors flex items-center gap-1.5"
                 >
                   <span className="text-white">›</span>
                   <span>11 Statutory Licensing Categories</span>
@@ -142,7 +167,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCOA, onOpenInquiry }) => {
               <li>
                 <button
                   onClick={onOpenCOA}
-                  className="cursor-pointer hover:text-primary transition-colors flex items-center gap-1.5 text-left"
+                  className="cursor-pointer hover:text-[var(--accent-gold)] transition-colors flex items-center gap-1.5 text-left"
                 >
                   <span className="text-white">›</span>
                   <span>Accredited Batch COA Standards</span>
@@ -236,6 +261,20 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCOA, onOpenInquiry }) => {
               className="cursor-pointer hover:text-white transition-colors"
             >
               Clinical Guidelines
+            </a>
+            <a
+              href="#faq"
+              className="cursor-pointer hover:text-white transition-colors"
+            >
+              FAQ
+            </a>
+            <a
+              href="/privacy-policy.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cursor-pointer hover:text-white transition-colors"
+            >
+              Privacy Policy
             </a>
           </div>
         </div>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Search, X, ArrowRight, Pill, Layers, Scale } from 'lucide-react';
 import { MEDICAL_PRODUCTS, CORE_SERVICES, LICENSING_CATEGORIES } from '../data/mjadomData';
+import { useDialog } from '../hooks/useDialog';
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -14,6 +15,8 @@ export const SearchModal: React.FC<SearchModalProps> = ({
   onSelectResult,
 }) => {
   const [query, setQuery] = useState('');
+
+  const dialogRef = useDialog(isOpen, onClose);
 
   if (!isOpen) return null;
 
@@ -44,7 +47,14 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-start justify-center p-4 pt-16 sm:pt-24 animate-in fade-in duration-150">
-      <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-black/10 overflow-hidden relative">
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Search Mjadom Limited"
+        tabIndex={-1}
+        className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-black/10 overflow-hidden relative focus:outline-hidden"
+      >
         {/* Header & Input */}
         <div className="flex items-center justify-between pb-4 border-b border-black/10 mb-4">
           <div className="flex items-center gap-3 w-full">
@@ -54,7 +64,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search medical strains, NACOC licenses, GACP protocols, extracts..."
-              autoFocus
+              data-autofocus
               className="w-full text-sm sm:text-base text-[var(--text-main)] placeholder-black/40 focus:outline-hidden"
             />
           </div>

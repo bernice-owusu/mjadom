@@ -1,6 +1,5 @@
 {
-  "name": "Agrezen - Agriculture & Organic Farms",
-  "description": "Replication of Agrezen modern agriculture and organic farm WordPress theme by Zozothemes, featuring sustainable crop management, agro-tech innovations, and fresh farm produce.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "name": "Mjadom Limited — Licensed Medical Cannabis Producer | Ghana",
+  "description": "Mjadom Limited is a legally registered Ghanaian company cultivating pharmaceutical-grade medical cannabis, GACP-compliant flower and standardized extracts under NACOC Act 1019 & L.I. 2475.",
+  "requestFramePermissions": []
 }

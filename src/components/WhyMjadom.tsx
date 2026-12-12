@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { CountUp } from "./CountUp";
 import {
   Sun,
   ShieldCheck,
@@ -26,33 +27,33 @@ export const WhyMjadom: React.FC<WhyMjadomProps> = ({ onOpenInquiry }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Metric Impact Ribbon */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 mb-16 sm:mb-20">
-          <div className="p-5 sm:p-6 rounded-3xl bg-white border border-black/5 shadow-sm text-center space-y-1">
+          <div className="hover-lift p-5 sm:p-6 rounded-3xl bg-white border border-black/5 shadow-sm text-center space-y-1">
             <span className="text-3xl sm:text-4xl font-extrabold text-[var(--primary-dark)] font-mono tracking-tight">
-              $133B
+              <CountUp value={133} prefix="$" suffix="B" />
             </span>
             <p className="text-[11px] sm:text-xs text-[var(--text-muted)] font-semibold">
               Global Medical Cannabis Market by 2030
             </p>
           </div>
-          <div className="p-5 sm:p-6 rounded-3xl bg-white border border-black/5 shadow-sm text-center space-y-1">
+          <div className="hover-lift p-5 sm:p-6 rounded-3xl bg-white border border-black/5 shadow-sm text-center space-y-1">
             <span className="text-3xl sm:text-4xl font-extrabold text-[var(--primary)] font-mono tracking-tight">
-              50,000 kg
+              <CountUp value={50000} suffix=" kg" />
             </span>
             <p className="text-[11px] sm:text-xs text-[var(--text-muted)] font-semibold">
               Annual Pilot Cultivation Capacity
             </p>
           </div>
-          <div className="p-5 sm:p-6 rounded-3xl bg-white border border-black/5 shadow-sm text-center space-y-1">
+          <div className="hover-lift p-5 sm:p-6 rounded-3xl bg-white border border-black/5 shadow-sm text-center space-y-1">
             <span className="text-3xl sm:text-4xl font-extrabold text-[var(--primary-dark)] font-mono tracking-tight">
-              365 Days
+              <CountUp value={365} suffix=" Days" />
             </span>
             <p className="text-[11px] sm:text-xs text-[var(--text-muted)] font-semibold">
               Year-Round Equatorial Photoperiod
             </p>
           </div>
-          <div className="p-5 sm:p-6 rounded-3xl bg-white border border-black/5 shadow-sm text-center space-y-1">
-            <span className="text-3xl sm:text-4xl font-extrabold text-emerald-600 font-mono tracking-tight">
-              100% GACP
+          <div className="hover-lift p-5 sm:p-6 rounded-3xl bg-white border border-black/5 shadow-sm text-center space-y-1">
+            <span className="text-3xl sm:text-4xl font-extrabold text-[var(--accent-gold-dark)] font-mono tracking-tight">
+              <CountUp value={100} suffix="% GACP" />
             </span>
             <p className="text-[11px] sm:text-xs text-[var(--text-muted)] font-semibold">
               Documented ALCOA+ Batch Purity
@@ -84,8 +85,10 @@ export const WhyMjadom: React.FC<WhyMjadomProps> = ({ onOpenInquiry }) => {
           <div className="lg:col-span-5 relative space-y-5">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3]">
               <img
-                src="/images/mjadom_ghana_facility_1792075723769.jpg"
+                src="/images/mjadom_ghana_facility_1792075723769.webp"
                 alt="Mjadom Limited Ghana Facility"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[var(--dark-teal)]/80 via-transparent to-transparent" />
@@ -129,7 +132,7 @@ export const WhyMjadom: React.FC<WhyMjadomProps> = ({ onOpenInquiry }) => {
           <div className="lg:col-span-7 space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
               {/* Point 1 */}
-              <div className="bg-white p-6 rounded-2xl border border-black/5 shadow-sm space-y-2.5 hover:shadow-md transition-shadow">
+              <div className="bg-white p-6 rounded-2xl border border-black/5 shadow-sm space-y-2.5 hover-lift">
                 <div className="w-10 h-10 rounded-xl bg-cream border border-[var(--primary)]/30 flex items-center justify-center text-[var(--primary)]">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
@@ -145,7 +148,7 @@ export const WhyMjadom: React.FC<WhyMjadomProps> = ({ onOpenInquiry }) => {
               </div>
 
               {/* Point 2 */}
-              <div className="bg-white p-6 rounded-2xl border border-black/5 shadow-sm space-y-2.5 hover:shadow-md transition-shadow">
+              <div className="bg-white p-6 rounded-2xl border border-black/5 shadow-sm space-y-2.5 hover-lift">
                 <div className="w-10 h-10 rounded-xl bg-cream border border-[var(--primary)]/30 flex items-center justify-center text-[var(--primary)]">
                   <Sun className="w-5 h-5" />
                 </div>
@@ -161,7 +164,7 @@ export const WhyMjadom: React.FC<WhyMjadomProps> = ({ onOpenInquiry }) => {
               </div>
 
               {/* Point 3 */}
-              <div className="bg-white p-6 rounded-2xl border border-black/5 shadow-sm space-y-2.5 hover:shadow-md transition-shadow">
+              <div className="bg-white p-6 rounded-2xl border border-black/5 shadow-sm space-y-2.5 hover-lift">
                 <div className="w-10 h-10 rounded-xl bg-cream border border-[var(--primary)]/30 flex items-center justify-center text-[var(--primary)]">
                   <Database className="w-5 h-5" />
                 </div>
@@ -177,7 +180,7 @@ export const WhyMjadom: React.FC<WhyMjadomProps> = ({ onOpenInquiry }) => {
               </div>
 
               {/* Point 4 */}
-              <div className="bg-white p-6 rounded-2xl border border-black/5 shadow-sm space-y-2.5 hover:shadow-md transition-shadow">
+              <div className="bg-white p-6 rounded-2xl border border-black/5 shadow-sm space-y-2.5 hover-lift">
                 <div className="w-10 h-10 rounded-xl bg-cream border border-[var(--primary)]/30 flex items-center justify-center text-[var(--primary)]">
                   <TrendingUp className="w-5 h-5" />
                 </div>

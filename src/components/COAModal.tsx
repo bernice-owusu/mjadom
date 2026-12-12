@@ -5,6 +5,7 @@ import {
   QrCode, Check, FlaskConical
 } from 'lucide-react';
 import { BATCH_COAS, BatchCOA } from '../data/mjadomData';
+import { useDialog } from '../hooks/useDialog';
 
 interface COAModalProps {
   isOpen: boolean;
@@ -21,6 +22,8 @@ export const COAModal: React.FC<COAModalProps> = ({
   const [activeTab, setActiveTab] = useState<'potency' | 'terpenes' | 'safety' | 'chain'>('potency');
   const [showQR, setShowQR] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
+
+  const dialogRef = useDialog(isOpen, onClose);
 
   if (!isOpen) return null;
 
@@ -50,8 +53,13 @@ export const COAModal: React.FC<COAModalProps> = ({
       
       {/* Modal Card - strictly responsive max bounds */}
       <div 
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Batch Certificate of Analysis"
+        tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className="cursor-pointer modal-printable bg-white rounded-2xl sm:rounded-3xl max-w-4xl w-full max-h-[94vh] sm:max-h-[90vh] flex flex-col shadow-2xl relative border border-black/10 overflow-hidden my-auto"
+        className="cursor-pointer modal-printable bg-white rounded-2xl sm:rounded-3xl max-w-4xl w-full max-h-[94vh] sm:max-h-[90vh] flex flex-col shadow-2xl relative border border-black/10 overflow-hidden my-auto focus:outline-hidden"
       >
         
         {/* Header Ribbon */}

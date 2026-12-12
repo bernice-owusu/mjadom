@@ -33,7 +33,7 @@ const PIPELINE_STAGES: PipelineStage[] = [
       "We maintain certified mother stock in a sterile cleanroom tissue culture environment. Disease-free clones guarantee batch-to-batch genetic stability and standardized cannabinoid ratios across every growth cycle.",
     metrics: "100% Virus-Free · Phenotype Stabilized",
     icon: <Microscope className="w-5 h-5 text-[var(--primary)]" />,
-    image: "/images/mjadom_medical_research_1792075724033.jpg",
+    image: "/images/mjadom_medical_research_1792075724033.webp",
   },
   {
     id: "stage-2",
@@ -44,7 +44,7 @@ const PIPELINE_STAGES: PipelineStage[] = [
       "Combining Ghana’s intense natural 12-hour solar irradiance with automated blackout screens, precision drip fertigation, and continuous climate sensors that monitor VPD, temperature, and substrate moisture.",
     metrics: "50,000 kg Annual Capacity · Zero Solar Deficit",
     icon: <Sun className="w-5 h-5 text-[var(--primary)]" />,
-    image: "/images/mjadom_hero_cultivation_1792075722248.jpg",
+    image: "/images/mjadom_hero_cultivation_1792075722248.webp",
   },
   {
     id: "stage-3",
@@ -55,7 +55,7 @@ const PIPELINE_STAGES: PipelineStage[] = [
       "Harvested flowers are hand-trimmed and slowly cured in medical cleanrooms at 18°C and 55% relative humidity for 21 days, preserving delicate monoterpenes and achieving the European Pharmacopoeia 8-12% moisture window.",
     metrics: "21-Day Slow Cure · <11% Target Moisture",
     icon: <Droplets className="w-5 h-5 text-[var(--primary)]" />,
-    image: "/images/mjadom_medical_flower_1792075722123.jpg",
+    image: "/images/mjadom_medical_flower_1792075722123.webp",
   },
   {
     id: "stage-4",
@@ -66,7 +66,7 @@ const PIPELINE_STAGES: PipelineStage[] = [
       "Our state-of-the-art closed-loop supercritical fluid extraction suite extracts full-spectrum resin without toxic hydrocarbons. Multi-stage fractional separation isolates target phytocannabinoids with surgical purity.",
     metrics: "Solventless CO2 · 98% Extraction Efficiency",
     icon: <FlaskConical className="w-5 h-5 text-[var(--primary)]" />,
-    image: "/images/mjadom_extraction_lab_1792075722295.jpg",
+    image: "/images/mjadom_extraction_lab_1792075722295.webp",
   },
   {
     id: "stage-5",
@@ -77,7 +77,7 @@ const PIPELINE_STAGES: PipelineStage[] = [
       "Every batch is tested via High Performance Liquid Chromatography (HPLC) for potency and certified free of heavy metals, pesticides, and microbial pathogens under ALCOA+ data integrity guidelines.",
     metrics: "Full Batch COA · ALCOA+ Data Integrity",
     icon: <ShieldCheck className="w-5 h-5 text-[var(--primary)]" />,
-    image: "/images/mjadom_medical_research_1792075724033.jpg",
+    image: "/images/mjadom_medical_research_1792075724033.webp",
   },
   {
     id: "stage-6",
@@ -88,7 +88,7 @@ const PIPELINE_STAGES: PipelineStage[] = [
       "Stored in Class-A biometric vaults with 24/7 security. Transported via GPS-tracked temperature-controlled escorts to Kotoka International Airport (ACC) for scheduled air freight directly to consignee facilities worldwide.",
     metrics: "Single Convention Permits · 48h to Europe",
     icon: <Plane className="w-5 h-5 text-[var(--primary)]" />,
-    image: "/images/mjadom_ghana_facility_1792075723769.jpg",
+    image: "/images/mjadom_ghana_facility_1792075723769.webp",
   },
 ];
 
@@ -124,8 +124,8 @@ export const FacilityPipeline: React.FC<FacilityPipelineProps> = ({
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-14 gap-6">
           <div className="max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--accent-gold)]">
-              <span className="w-2 h-2 rounded-full bg-[var(--primary)]" />
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--primary)]">
+              <span className="w-2 h-2 rounded-full bg-[var(--accent-gold)]" />
               <span>Seed-to-Sale Infrastructure Tour</span>
             </div>
 
@@ -198,10 +198,12 @@ export const FacilityPipeline: React.FC<FacilityPipelineProps> = ({
                 <img
                   src={activeStage.image}
                   alt={activeStage.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                   onError={(e) => {
                     e.currentTarget.src =
-                      "/images/mjadom_hero_cultivation_1792075722248.jpg";
+                      "/images/mjadom_hero_cultivation_1792075722248.webp";
                   }}
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/20 to-transparent" />

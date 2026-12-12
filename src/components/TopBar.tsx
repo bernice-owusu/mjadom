@@ -10,7 +10,7 @@ export const TopBar: React.FC = () => {
         <div className="flex items-center gap-5">
           <a
             href="tel:+233302984421"
-            className="cursor-pointer flex items-center gap-1.5 hover:text-primary transition-colors"
+            className="cursor-pointer flex items-center gap-1.5 hover:text-[var(--accent-gold)] transition-colors"
           >
             <Phone className="w-3.5 h-3.5 text-white" />
             <span>+233 (0) 30 298 4421</span>
@@ -19,11 +19,11 @@ export const TopBar: React.FC = () => {
           <div className="h-3 w-px bg-white/20" />
 
           <a
-            href="mailto:regulatory@mjadom.com"
-            className="cursor-pointer flex items-center gap-1.5 hover:text-primary transition-colors"
+            href="mailto:jamal.mustapha@mjadomlimited.com"
+            className="cursor-pointer flex items-center gap-1.5 hover:text-[var(--accent-gold)] transition-colors"
           >
             <Mail className="w-3.5 h-3.5 text-white" />
-            <span>regulatory@mjadom.com</span>
+            <span>jamal.mustapha@mjadomlimited.com</span>
           </a>
 
           <div className="h-3 w-px bg-white/20" />

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { MEDICAL_PRODUCTS, MedicalProduct } from "../data/mjadomData";
 import { Pill, FileCheck, ArrowRight, Activity, X } from "lucide-react";
+import { useDialog } from "../hooks/useDialog";
 
 interface MedicalProductsSectionProps {
   onOpenCOA: () => void;
@@ -16,6 +17,10 @@ export const MedicalProductsSection: React.FC<MedicalProductsSectionProps> = ({
   >("all");
   const [inspectedProduct, setInspectedProduct] =
     useState<MedicalProduct | null>(null);
+
+  const specDialogRef = useDialog(!!inspectedProduct, () =>
+    setInspectedProduct(null),
+  );
 
   const filteredProducts = MEDICAL_PRODUCTS.filter((p) => {
     if (activeCategory === "all") return true;
@@ -103,10 +108,12 @@ export const MedicalProductsSection: React.FC<MedicalProductsSectionProps> = ({
                   <img
                     src={product.image}
                     alt={product.name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     onError={(e) => {
                       e.currentTarget.src =
-                        "/images/mjadom_hero_cultivation_1792075722248.jpg";
+                        "/images/mjadom_hero_cultivation_1792075722248.webp";
                     }}
                   />
                   <div className="absolute top-3 left-3 bg-[var(--dark-teal)]/90 backdrop-blur-md text-[var(--accent-gold)] text-[10px] font-bold px-2.5 py-1 rounded-md">
@@ -118,7 +125,7 @@ export const MedicalProductsSection: React.FC<MedicalProductsSectionProps> = ({
                 <div className="p-5 sm:p-6 space-y-3">
                   <div className="flex items-center justify-between text-xs font-bold text-[var(--primary)] font-mono">
                     <span>{product.thcCbdRatio}</span>
-                    <span className="text-[10px] text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded font-sans font-bold">
+                    <span className="text-[10px] text-[var(--primary-dark)] bg-[var(--primary-lighter)]/25 px-2 py-0.5 rounded font-sans font-bold">
                       GACP Phase 1
                     </span>
                   </div>
@@ -188,7 +195,14 @@ export const MedicalProductsSection: React.FC<MedicalProductsSectionProps> = ({
       {/* Technical Spec Sheet Modal */}
       {inspectedProduct && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150">
-          <div className="bg-white rounded-3xl max-w-xl w-full p-5 sm:p-7 shadow-2xl relative border border-black/10 max-h-[92vh] overflow-y-auto">
+          <div
+            ref={specDialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="product-spec-title"
+            tabIndex={-1}
+            className="bg-white rounded-3xl max-w-xl w-full p-5 sm:p-7 shadow-2xl relative border border-black/10 max-h-[92vh] overflow-y-auto focus:outline-hidden"
+          >
             <button
               onClick={() => setInspectedProduct(null)}
               aria-label="Close dialog"
@@ -202,6 +216,8 @@ export const MedicalProductsSection: React.FC<MedicalProductsSectionProps> = ({
                 <img
                   src={inspectedProduct.image}
                   alt={inspectedProduct.name}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -210,7 +226,7 @@ export const MedicalProductsSection: React.FC<MedicalProductsSectionProps> = ({
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--primary)]">
                   {inspectedProduct.grade}
                 </span>
-                <h3 className="text-xl font-bold text-[var(--text-main)]">
+                <h3 id="product-spec-title" className="text-xl font-bold text-[var(--text-main)]">
                   {inspectedProduct.name}
                 </h3>
                 <p className="text-xs font-bold text-[var(--primary-dark)] font-mono mt-0.5">

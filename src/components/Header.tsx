@@ -14,14 +14,43 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenSearch,
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeId, setActiveId] = useState("home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
       setIsScrolled(window.scrollY > 20);
+
+      const offset = 140;
+      let current = "home";
+      let closestTop = -Infinity;
+      for (const item of NAV_ITEMS) {
+        const el = document.getElementById(item.href.slice(1));
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top;
+        if (top <= offset && top > closestTop) {
+          closestTop = top;
+          current = item.href.slice(1);
+        }
+      }
+      setActiveId(current);
     };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
@@ -40,24 +69,39 @@ export const Header: React.FC<HeaderProps> = ({
             className="cursor-pointer flex items-center gap-2 sm:gap-3 shrink min-w-0 group"
           >
             <img
-              src="/logo.png"
+              src="/logo.webp"
               alt="Mjadom Limited"
+              width={600}
+              height={400}
+              decoding="async"
               className="h-12 sm:h-16 md:h-20 w-auto object-contain shrink-0 transition-transform group-hover:scale-105"
             />
           </a>
 
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-6 xl:gap-8 text-[14px] font-semibold text-[var(--text-main)]">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="cursor-pointer hover:text-primary transition-colors py-1 relative group whitespace-nowrap"
-              >
-                <span>{item.label}</span>
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-200 group-hover:w-full" />
-              </a>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeId === item.href.slice(1);
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`cursor-pointer py-1 relative group whitespace-nowrap transition-colors ${
+                    isActive
+                      ? "text-[var(--primary)]"
+                      : "hover:text-primary"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <span
+                    className={`absolute bottom-0 left-0 h-0.5 bg-primary transition-all duration-200 ${
+                      isActive ? "w-full" : "w-0 group-hover:w-full"
+                    }`}
+                  />
+                </a>
+              );
+            })}
           </nav>
 
           {/* Action Zone */}
