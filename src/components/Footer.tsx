@@ -56,7 +56,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCOA, onOpenInquiry }) => {
             <div className="flex items-center gap-3">
               <span className="inline-flex items-center justify-center bg-white rounded-2xl px-4 py-3 shadow-sm">
                 <img
-                  src="/logo.webp"
+                  src="/logo.png"
                   alt="Mjadom Limited"
                   width={600}
                   height={400}
@@ -79,8 +79,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCOA, onOpenInquiry }) => {
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-white shrink-0 mt-0.5" />
                 <span>
-                  Head Office: 4 Asafoatse Gyahene CL, GA-032-7246, Accra,
-                  Ghana
+                  Head Office: 4 Asafoatse Gyahene CL, GA-032-7246, Accra, Ghana
                 </span>
               </div>
               <div className="flex items-center gap-2.5">

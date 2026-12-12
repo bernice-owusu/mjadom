@@ -69,7 +69,7 @@ export const Header: React.FC<HeaderProps> = ({
             className="cursor-pointer flex items-center gap-2 sm:gap-3 shrink min-w-0 group"
           >
             <img
-              src="/logo.webp"
+              src="/logo.png"
               alt="Mjadom Limited"
               width={600}
               height={400}
@@ -88,9 +88,7 @@ export const Header: React.FC<HeaderProps> = ({
                   href={item.href}
                   aria-current={isActive ? "location" : undefined}
                   className={`cursor-pointer py-1 relative group whitespace-nowrap transition-colors ${
-                    isActive
-                      ? "text-[var(--primary)]"
-                      : "hover:text-primary"
+                    isActive ? "text-[var(--primary)]" : "hover:text-primary"
                   }`}
                 >
                   <span>{item.label}</span>
