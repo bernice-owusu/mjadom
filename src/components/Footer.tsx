@@ -54,17 +54,15 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCOA, onOpenInquiry }) => {
           <div className="lg:col-span-5 space-y-5">
             {/* Logo */}
             <div className="flex items-center gap-3">
-              <span className="inline-flex items-center justify-center bg-white rounded-2xl px-4 py-3 shadow-sm">
-                <img
-                  src="/logo.png"
-                  alt="Mjadom Limited"
-                  width={600}
-                  height={400}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-20 w-auto object-contain shrink-0"
-                />
-              </span>
+              <img
+                src="/logo.png"
+                alt="Mjadom Limited"
+                width={600}
+                height={400}
+                loading="lazy"
+                decoding="async"
+                className="h-20 w-auto object-contain shrink-0"
+              />
             </div>
 
             <p className="text-xs sm:text-sm text-white leading-relaxed">
